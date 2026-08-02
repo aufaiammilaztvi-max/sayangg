@@ -1,0 +1,117 @@
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hei Kamu!</title>
+    <!-- Menggunakan Google Fonts untuk tampilan estetik -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #111, #222);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            max-width: 400px;
+            padding: 20px;
+        }
+        .avatar {
+            width: 150px;
+            height: 150px;
+            background-color: #fff;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 80px;
+            box-shadow: 0 8px 20px rgba(255,192,203,0.3);
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #ff4d6d;
+        }
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            min-height: 50px;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #btnMau {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+        #btnMau:hover {
+            transform: scale(1.1);
+        }
+        #btnEngga {
+            background-color: #444;
+            color: #bbb;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Emoji Panda Lucu Pegang Mawar -->
+        <div class="avatar" id="emojiAwal">🐼</div>
+        
+        <h1 id="judul">Hei Kamuuu!</h1>
+        <p id="teks">Aku boleh jujur engga nih? Sebenarnya aku suka sama kamu. Mau gakk jadi pacarku? ❤️</p>
+        
+        <div class="btn-container" id="tombolSeksi">
+            <button id="btnMau" onclick="terima()">Mau</button>
+            <button id="btnEngga" onmouseover="pindahTombol()" onclick="pindahTombol()">Engga</button>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi jika dia menekan tombol 'Mau'
+        function terima() {
+            document.getElementById("emojiAwal").innerHTML = "💖";
+            document.getElementById("judul").innerHTML = "Yeaaayyy! 🎉";
+            document.getElementById("teks").innerHTML = "Makasih udah mau nerima aku! Janji gabakal bikin kamu kecewa. Love you! 🥰❤️";
+            document.getElementById("tombolSeksi").style.display = "none";
+        }
+
+        // Fungsi trik rahasia: Tombol 'Engga' akan menghindar saat didekati/ditekan
+        function pindahTombol() {
+            const btn = document.getElementById("btnEngga");
+            
+            // Menghitung posisi acak di dalam layar ponsel/browser
+            const x = Math.random() * (window.innerWidth - btn.clientWidth - 40);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight - 40);
+            
+            // Mengubah posisi tombol menjadi absolut agar bisa berpindah bebas
+            btn.style.position = "fixed";
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+    </script>
+
+</body>
+</html>
